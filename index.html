@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dungeon Loot Splitter Phase 3 application with persistent state using localStorage.">
+    <meta name="author" content="Meron Woldekiros">
+    <title>Dungeon Loot Splitter Phase 3</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Dungeon Loot Splitter</h1>
+        <p>Track loot, calculate totals, split currency value, and save your progress between sessions.</p>
+    </header>
+
+    <main>
+
+        <section class="panel">
+            <h2>Party Setup</h2>
+
+            <div class="form-group">
+                <label for="partySize">Party Size</label>
+                <input type="number" id="partySize" min="1" step="1" value="1" required>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Add Loot</h2>
+
+            <div class="form-group">
+                <label for="lootName">Loot Name</label>
+                <input type="text" id="lootName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lootValue">Loot Value</label>
+                <input type="number" id="lootValue" min="0" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="lootQuantity">Quantity</label>
+                <input type="number" id="lootQuantity" min="1" step="1" required>
+            </div>
+
+            <button type="button" id="addLootButton">Add Loot</button>
+
+            <p id="message" class="message"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Loot List</h2>
+
+            <div id="noLootMessage">No loot added.</div>
+
+            <div class="loot-table">
+                <div class="loot-header">Name</div>
+                <div class="loot-header">Value</div>
+                <div class="loot-header">Quantity</div>
+                <div class="loot-header">Remove</div>
+
+                <div id="lootRows"></div>
+            </div>
+
+            <div id="totalSection" class="total-row hidden">
+                Total Loot: $<span id="totalLoot">0.00</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Split Loot</h2>
+
+            <p>
+                Loot is divided by total currency value only. Individual items are not divided or redistributed.
+            </p>
+
+            <button type="button" id="splitLootButton" disabled>Split Loot</button>
+
+            <button type="button" id="resetButton" class="reset-button">Reset All</button>
+
+            <div id="resultSection" class="hidden">
+                <p>Loot Per Party Member: $<span id="lootPerMember">0.00</span></p>
+            </div>
+        </section>
+
+        <section class="panel reflection">
+            <h2>System Explanation</h2>
+
+            <p>
+                The loot array and party size are the main application state. The screen does not decide the
+                totals. The screen only displays what the current state says.
+            </p>
+
+            <p>
+                In Phase 3, the state is saved to localStorage as one object containing the loot array and
+                the party size. JSON.stringify() changes the object into text so it can be stored, and
+                JSON.parse() changes the stored text back into usable JavaScript data when the page loads.
+            </p>
+
+            <p>
+                The restoreState() function runs before the first updateUI() call. This allows saved loot
+                and party size values to be restored first, and then updateUI() renders the interface from
+                the restored state.
+            </p>
+
+            <p>
+                The updateUI() function still handles the rendering and calculations. Saving state is kept
+                separate from rendering so localStorage is not updated inside updateUI().
+            </p>
+
+            <p>
+                The Reset All button clears the loot array, resets the party size to 1, removes the saved
+                localStorage data, and refreshes the interface without requiring a page reload.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Dungeon Loot Splitter</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
